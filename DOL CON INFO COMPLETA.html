@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Monitoreo de Proyecto (PMP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .section-header {
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .input-field {
+            border: 1px solid #e5e7eb;
+            padding: 10px 14px;
+            background-color: white;
+            color: #1f2937;
+            transition: all 0.2s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-label {
+            font-weight: 500;
+            color: #1f2937;
+        }
+        .rounded-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease-in-out;
+        }
+        .rounded-card:hover {
+            transform: translateY(-2px);
+        }
+        .signature-line {
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 8px;
+        }
+        .input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .input-group input {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="p-8 md:p-12 lg:p-16">
+
+<div id="pmp-app" class="container mx-auto p-8 md:p-10 rounded-3xl bg-white shadow-xl">
+    <!-- Sección del logo y título de la empresa -->
+    <div class="flex flex-col items-center mb-10 text-center">
+        <img src="https://www.google.com/imgres?q=VOLKSWAGEN%20DE%20MEXICO&imgurl=https%3A%2F%2Fcdn.uc.assets.prezly.com%2F2da07b1b-1a1f-4e72-b1b9-17cfee1e13c0%2F-%2Fformat%2Fjpeg%2F-%2Fstretch%2Foff%2F-%2Fprogressive%2Fyes%2F-%2Fresize%2F3840x%2F-%2Fquality%2Fsmart%2F03%2520logo%2520VWM.jpg&imgrefurl=https%3A%2F%2Fvolkswagen-de-mexico-corporativo.another.co%2F&docid=5kPlCNgoWmeABM&tbnid=hVnGI0aWI-0nAM&vet=12ahUKEwi0jcGOxvePAxUjI0QIHRzbKnMQM3oECBkQAA..i&w=1396&h=492&hcb=2&ved=2ahUKEwi0jcGOxvePAxUjI0QIHRzbKnMQM3oECBkQAA" alt="Logo de Volkswagen" class="w-32 h-32 mb-4 drop-shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">VOLKSWAGEN DE MEXICO</h1>
+        <p class="text-xl md:text-2xl font-light text-gray-500 mt-2">Plan de Monitoreo de Proyecto (PMP)</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <div class="flex-grow">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Formulario de Inspección</h1>
+        </div>
+        <button id="generate-pdf-btn" class="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-105">
+            Generar PDF
+        </button>
+    </div>
+
+    <form id="pmp-form" class="space-y-8">
+        <!-- Sección de Datos Generales -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Datos Generales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="fecha-revision" class="block text-sm font-medium text-gray-600 mb-1">Fecha de Revisión</label>
+                    <input type="date" id="fecha-revision" name="fecha-revision" class="w-full input-field rounded-lg focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label for="folio" class="block text-sm font-medium text-gray-600 mb-1">Número de Folio</label>
+                    <input type="text" id="folio" name="folio" class="w-full input-field rounded-lg bg-gray-50" placeholder="Ej. 12345" readonly>
+                </div>
+                <div>
+                    <label for="periodo" class="block text-sm font-medium text-gray-600 mb-1">Periodo</label>
+                    <input type="text" id="periodo" name="periodo" class="w-full input-field rounded-lg bg-gray-50" value="2025" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Datos del Autobús -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Datos del Autobús</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="col-span-1 md:col-span-2">
+                    <label for="unidad" class="block text-sm font-medium text-gray-600 mb-1">No. de Unidad</label>
+                    <div class="input-group">
+                        <input type="text" id="unidad" name="unidad" class="w-full input-field rounded-lg" placeholder="Ej. 24001">
+                        <button type="button" id="load-data-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors transform hover:scale-105">Cargar Datos</button>
+                    </div>
+                    <p id="data-status" class="mt-2 text-sm font-medium text-gray-600"></p>
+                </div>
+                <div>
+                    <label for="radio" class="block text-sm font-medium text-gray-600 mb-1">No. de Radio</label>
+                    <input type="text" id="radio" name="radio" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="chasis" class="block text-sm font-medium text-gray-600 mb-1">No. de Chasis</label>
+                    <input type="text" id="chasis" name="chasis" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="motor" class="block text-sm font-medium text-gray-600 mb-1">No. de Motor</label>
+                    <input type="text" id="motor" name="motor" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="aseguradora" class="block text-sm font-medium text-gray-600 mb-1">Aseguradora</label>
+                    <input type="text" id="aseguradora" name="aseguradora" class="w-full input-field rounded-lg" value="Qualitas">
+                </div>
+                <div>
+                    <label for="poliza" class="block text-sm font-medium text-gray-600 mb-1">No. de Póliza</label>
+                    <input type="text" id="poliza" name="poliza" class="w-full input-field rounded-lg">
+                </div>
+                <div>
+                    <label for="vigencia" class="block text-sm font-medium text-gray-600 mb-1">Vigencia</label>
+                    <input type="text" id="vigencia" name="vigencia" class="w-full input-field rounded-lg">
+                </div>
+                <div>
+                    <label for="marca" class="block text-sm font-medium text-gray-600 mb-1">Marca</label>
+                    <input type="text" id="marca" name="marca" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="modelo" class="block text-sm font-medium text-gray-600 mb-1">Modelo</label>
+                    <input type="text" id="modelo" name="modelo" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="placas" class="block text-sm font-medium text-gray-600 mb-1">No. de Placas</label>
+                    <input type="text" id="placas" name="placas" class="w-full input-field rounded-lg" placeholder="">
+                </div>
+                <div>
+                    <label for="tarjeta-circulacion" class="block text-sm font-medium text-gray-600 mb-1">Tarjeta de Circulación</label>
+                    <input type="text" id="tarjeta-circulacion" name="tarjeta-circulacion" class="w-full input-field rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Datos del Operador -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Datos del Operador</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="nombre-operador" class="block text-sm font-medium text-gray-600 mb-1">Nombre</label>
+                    <input type="text" id="nombre-operador" name="nombre-operador" class="w-full input-field rounded-lg" placeholder="Nombre completo">
+                </div>
+                <div>
+                    <label for="licencia-estatal" class="block text-sm font-medium text-gray-600 mb-1">Licencia Estatal</label>
+                    <input type="text" id="licencia-estatal" name="licencia-estatal" class="w-full input-field rounded-lg">
+                </div>
+                <div>
+                    <label for="licencia-federal" class="block text-sm font-medium text-gray-600 mb-1">Licencia Federal</label>
+                    <input type="text" id="licencia-federal" name="licencia-federal" class="w-full input-field rounded-lg">
+                </div>
+                <div>
+                    <label for="uniforme" class="block text-sm font-medium text-gray-600 mb-1">Uniforme</label>
+                    <input type="text" id="uniforme" name="uniforme" class="w-full input-field rounded-lg" placeholder="Si/No">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Verificación (Secciones) -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Listado de Verificación</h2>
+            <div id="checklist-container" class="space-y-6">
+                <!-- Los items del checklist se insertarán aquí dinámicamente -->
+            </div>
+        </div>
+        
+        <!-- Sección de Observaciones -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Observaciones</h2>
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label for="observaciones-generales" class="block text-sm font-medium text-gray-600 mb-1">Comentarios adicionales</label>
+                    <textarea id="observaciones-generales" name="observaciones-generales" rows="4" class="w-full input-field rounded-lg"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Firmas -->
+        <div class="rounded-card p-6 md:p-8 border border-gray-200">
+            <h2 class="text-2xl section-header mb-6 text-gray-800">Firmas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                <div class="flex flex-col items-center">
+                    <input type="text" id="responsable-revision" name="responsable-revision" class="w-full text-center signature-line py-1 focus:outline-none focus:border-blue-500" placeholder="Nombre completo">
+                    <label for="responsable-revision" class="block text-sm font-medium text-gray-600 mt-2">Responsable de la Revisión</label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <input type="text" id="quien-entrega" name="quien-entrega" class="w-full text-center signature-line py-1 focus:outline-none focus:border-blue-500" placeholder="Nombre completo">
+                    <label for="quien-entrega" class="block text-sm font-medium text-gray-600 mt-2">Quien Entrega la Información</label>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Modal para notificaciones o mensajes -->
+    <div id="modal" class="fixed inset-0 bg-gray-900 bg-opacity-70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full transform transition-all scale-95 ease-out duration-300">
+            <div id="modal-content" class="text-gray-800 text-center text-lg font-medium mb-4"></div>
+            <div class="flex justify-center">
+                <button id="modal-close-btn" class="bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, runTransaction, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    setLogLevel('debug');
+
+    // Datos de los vehículos cargados desde los archivos CSV
+    const vehicleData = {
+        "24001": {
+            "chasis": "3MN2E82W6RD301925", "motor": "0166785A676780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "97RC2D", "radio": "24126A0994",
+            "poliza": "4977017-94", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24002": {
+            "chasis": "3MN2E82WXRD301927", "motor": "0166785A686780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "96RC2D", "radio": "23014A1484",
+            "poliza": "4977017-92", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24100": {
+            "chasis": "3MN2E82W7RD301948", "motor": "0166785A696780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "74RC2D", "radio": "24126A0990",
+            "poliza": "4977017-107", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24201": {
+            "chasis": "WV1GRNSY9R9014384", "motor": "DAW 033913", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "32RC2H", "radio": "N/A",
+            "poliza": "4977017-54", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24202": {
+            "chasis": "WV1GRNSY0R9013480", "motor": "DAW 033896", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "31RC2H", "radio": "N/A",
+            "poliza": "4977017-55", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24203": {
+            "chasis": "WV1GRNSY0R9014113", "motor": "DAW 033924", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "30RC2H", "radio": "N/A",
+            "poliza": "4977017-56", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24204": {
+            "chasis": "WV1GRNSY2R9013724", "motor": "DAW 033897", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "29RC2H", "radio": "N/A",
+            "poliza": "4977017-57", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24205": {
+            "chasis": "WV1GRNSY9R9013583", "motor": "DAW 033909", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "28RC2H", "radio": "N/A",
+            "poliza": "4977017-58", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24206": {
+            "chasis": "WV1GRNSY8R9014115", "motor": "DAW 033912", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "27RC2H", "radio": "N/A",
+            "poliza": "4977017-59", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24207": {
+            "chasis": "WV1GRNSY8R9013894", "motor": "DAW 033910", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "26RC2H", "radio": "N/A",
+            "poliza": "4977017-60", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24208": {
+            "chasis": "WV1GRNSY4R9014382", "motor": "DAW 033923", "marca": "Volkswagen",
+            "modelo": "Crafter 2023", "placas": "25RC2H", "radio": "N/A",
+            "poliza": "4977017-61", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+         "24003": {
+            "chasis": "3MN2E82W6RD301939", "motor": "0166786A146780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "77RC2D", "radio": "23O14A1461",
+            "poliza": "4977017-83", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24004": {  
+            "chasis": "3MN2E82W4RD301941", "motor": "0166788A066780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "77RC2D", "radio": "23O14A1461",
+            "poliza": "4977017-83", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24005": {
+            "chasis": " 3MN2E82W4RD301938", "motor": "0166786A166780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "79RC2D", "radio": "23O14A1499",
+            "poliza": "4977017-108", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24006": {
+            "chasis": "3MN2E82W1RD301931", "motor": "0166786A156780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "81RC2D", "radio": "23O14A1437",
+            "poliza": "4977017-73", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24007": {
+            "chasis": "3MN2E82W4RD301910", "motor": "0166776A086772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "99RC2D", "radio": "23O14A1481",
+            "poliza": "4977017-77", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24008": {
+            "chasis": "3MN2E82WXRD301930", "motor": "0166785A666780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "82RC2D", "radio": "23O14A1412",
+            "poliza": "4977017-74", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24009": {
+            "chasis": "3MN2E82W2RD301775", "motor": "0166757A206756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "08RC2H", "radio": "23O14A1464",
+            "poliza": "4977017-72", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24010": {
+            "chasis": "3MN2E82W8RD301909", "motor": "0166776A076772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "01RC2H", "radio": "22O25A1339",
+            "poliza": "4977017-75", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24011": {
+            "chasis": "3MN2E82W3RD301946", "motor": "0166790A016789", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "76RC2D", "radio": "23O14A1409",
+            "poliza": "4977017-76", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24012": {
+            "chasis": "3MN2E82W5RD301947", "motor": "0166790A026789", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "75RC2D", "radio": "23O14A1433",
+            "poliza": "4977017-82", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24013": {
+            "chasis": "3MN2E82W3RD301929", "motor": "0166785A696780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "83RC2D", "radio": "24126A0988",
+            "poliza": "4977017-81", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24014": {
+            "chasis": "3MN2E82W9RD301885", "motor": "0166780A026780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "07RC2H", "radio": "23O14A1482",
+            "poliza": "4977017-97", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24015": {
+            "chasis": "3MN2E82W9RD301918", "motor": "0166781A726780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "98RC2D", "radio": "23O14A1462",
+            "poliza": "4977017-100", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24016": {
+            "chasis": "3MN2E82W0RD301936", "motor": "016678A176780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "80RC2D", "radio": "23O14A1411",
+            "poliza": "4977017-99", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24017": {
+            "chasis": "3MN2E82W5RD301737", "motor": "0166755A216748", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "06RC2H", "radio": "23O14A1459",
+            "poliza": "4977017-102", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24018": {
+            "chasis": "3MN2E82W9RD301899", "motor": "0166779A166772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "03RC2H", "radio": "22O25A1360",
+            "poliza": "4977017-103", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24019": {
+            "chasis": "9532G82W3RR054031", "motor": "0166602A136598", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "33RC2D", "radio": "24126A0996",
+            "poliza": "4977017-18", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24020": {
+            "chasis": "9532G82W8RR054039", "motor": "0166595A236590", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "32RC2D", "radio": "23O14A1439",
+            "poliza": "4977017-104", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24021": {
+            "chasis": "9532G82WXRR054141", "motor": "0166596A046590", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "31RC2D", "radio": "23O14A1440",
+            "poliza": "4977017-67", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24022": {
+            "chasis": "9532G82W5RR053849", "motor": "0166579A516574", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "30RC2D", "radio": "23O14A1436",
+            "poliza": "4977017-68", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24023": {
+            "chasis": "9532G82W9RR054003", "motor": "0166602A156598", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "29RC2D", "radio": "22O25A1338",
+            "poliza": "4977017-22", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24024": {
+            "chasis": "9532G82W9RR053644", "motor": "0166579A466574", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "28RC2D", "radio": "22O25A1271",
+            "poliza": "4977017-21", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24025": {
+            "chasis": "9532G82W9RR053997", "motor": "0166594A396590", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "27RC2D", "radio": "23O14A1435",
+            "poliza": "4977017-105", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24026": {
+            "chasis": "9532G82W7RR054100", "motor": "0166602A626598", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "26RC2D", "radio": "23O14A1405",
+            "poliza": "4977017-66", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24027": {
+            "chasis": "9532G82W7RR054002", "motor": "0166602A166598", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "25RC2D", "radio": "22O25A1265",
+            "poliza": "4977017-38", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24028": {
+            "chasis": "9532G82W6RR053939", "motor": "0166596A016590", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "24RC2D", "radio": "23O14A1479",
+            "poliza": "4977017-37", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24029": {
+            "chasis": "9532G82W2RR053887", "motor": "0166579A416574", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "02RC2D", "radio": "23O14A1477",
+            "poliza": "4977017-36", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24030": {
+            "chasis": "9532G82W7RR053996", "motor": "0166596A026590", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "01RC2D", "radio": "23O14A1403",
+            "poliza": "4977017-35", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24031": {
+            "chasis": "9532G82W1RR054819", "motor": "0166623A176622", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "99RB4Z", "radio": "23O14A1402",
+            "poliza": "4977017-34", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24032": {
+            "chasis": "9532G82W5RR054838", "motor": "0166629A116622", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "98RB4Z", "radio": "23O14A1404",
+            "poliza": "4977017-33", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24033": {
+            "chasis": "9532G82W9RR054826", "motor": "0166629A076622", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "97RB4Z", "radio": "23O14A1480",
+            "poliza": "4977017-32", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24034": {
+            "chasis": "9532G82W4RR054006", "motor": "0166595A256590", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "96RB4Z", "radio": "23O14A1450",
+            "poliza": "4977017-20", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24035": {
+            "chasis": "9532G82W0RR053838", "motor": "0166569A556566", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "95RB4Z", "radio": "23O14A1452",
+            "poliza": "4977017-31", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24036": {
+            "chasis": "9532G82W2RR054005", "motor": "0166595A226590", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "94RB4Z", "radio": "23O14A1474",
+            "poliza": "4977017-30", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24037": {
+            "chasis": "9532G82W5RR054029", "motor": "0166602A146598", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "93RB4Z", "radio": "23O14A1478",
+            "poliza": "4977017-19", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24038": {
+            "chasis": "3MN2G82W0RD301316", "motor": "0166688A206685", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "92RB4Z", "radio": "23O14A1414",
+            "poliza": "4977017-29", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24039": {
+            "chasis": "3MN2E82W1RD300651", "motor": "0166593A236590", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "19RC2H", "radio": "23O14A1442",
+            "poliza": "4977017-17", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24040": {
+            "chasis": "3MN2E82W4RD300692", "motor": "0166594A346590", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "18RC2H", "radio": "23O14A1475",
+            "poliza": "4977017-16", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24041": {
+            "chasis": "3MN2E82WXRD300910", "motor": "0166628A366622", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "16RC2H", "radio": "24126A0993",
+            "poliza": "4977017-62", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24042": {
+            "chasis": "3MN2E82W4RD300904", "motor": "0166629A156622", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "17RC2H", "radio": "23O14A1444",
+            "poliza": "4977017-63", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24043": {
+            "chasis": "3MN2E82W4RD301034", "motor": "0166643A346642", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "14RC2H", "radio": "23O14A1441",
+            "poliza": "4977017-64", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24044": {
+            "chasis": "3MN2E82W3RD301154", "motor": "0166662A246658", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "13RC2H", "radio": "23O14A1447",
+            "poliza": "4977017-15", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24045": {
+            "chasis": "3MN2E82W3RD301882", "motor": "0166779A126772", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "05RC2H", "radio": "23O14A1413",
+            "poliza": "4977017-93", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24046": {
+            "chasis": "3MN2E82W0RD301340", "motor": "0166695A336694", "marca": "Volkswagen",
+            "modelo": "17.230 OD 2024", "placas": "12RC2H", "radio": "22O25A1269",
+            "poliza": "4977017-14", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24047": {
+            "chasis": "3MN2E82W2RD300366", "motor": "0166546A266546", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "23RC2D", "radio": "22O25A1270",
+            "poliza": "4977017-53", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24048": {
+            "chasis": "3MN2E82W1RD300519", "motor": "0166578A936574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "22RC2D", "radio": "23O14A1449",
+            "poliza": "4977017-52", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24049": {
+            "chasis": "3MN2E82WXRD300518", "motor": "0166579A046574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "21RC2D", "radio": "24126A1003",
+            "poliza": "4977017-51", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24050": {
+            "chasis": "3MN2E82W9RD300509", "motor": "0166578B026574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "20RC2D", "radio": "24126A1001",
+            "poliza": "4977017-50", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24051": {
+            "chasis": "3MN2E82W3RD300506", "motor": "0166577A656574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "19RC2D", "radio": "22O25A1373",
+            "poliza": "4977017-49", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24052": {
+            "chasis": "3MN2E82W8RD300520", "motor": "0166579A556574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "18RC2D", "radio": "24126A0997",
+            "poliza": "4977017-48", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24053": {
+            "chasis": "3MN2E82W7RD300444", "motor": "0166570A086566", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "17RC2D", "radio": "24126A1000",
+            "poliza": "4977017-47", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24054": {
+            "chasis": "3MN2E82W6RD300242", "motor": "0166531A656529", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "16RC2D", "radio": "22O25A1369",
+            "poliza": "4977017-46", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24055": {
+            "chasis": "3MN2E82W6RD300516", "motor": "0166579A056574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "15RC2D", "radio": "22O25A1361",
+            "poliza": "4977017-45", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24056": {
+            "chasis": "3MN2E82W9RD300512", "motor": "0166577A586574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "14RC2D", "radio": "22O25A1337",
+            "poliza": "4977017-44", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24057": {
+            "chasis": "3MN2E82W0RD300365", "motor": "0166546A216546", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "38RC2D", "radio": "23O14A1456",
+            "poliza": "4977017-43", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24058": {
+            "chasis": "3MN2E82W7RD300363", "motor": "0166552A756546", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "37RC2D", "radio": "23O14A1415",
+            "poliza": "4977017-42", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24059": {
+            "chasis": "3MN2E82W2RD300514", "motor": "0166579A626574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "36RC2D", "radio": "24126A0999",
+            "poliza": "4977017-41", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24060": {
+            "chasis": "3MN2E82WXRD300504", "motor": "0166577A636574", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "35RC2D", "radio": "22O25A1372",
+            "poliza": "4977017-40", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24061": {
+            "chasis": "3MN2E82W1RD300410", "motor": "0166568A506566", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "34RC2D", "radio": "23O14A1453",
+            "poliza": "4977017-39", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24062": {
+            "chasis": "3MN2E82W9RD301594", "motor": "0166737A106737", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "73RC2D", "radio": "23O14A1407",
+            "poliza": "4977017-84", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24063": {
+            "chasis": "3MN2E82W8RD301571", "motor": "0166733A016726", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "11RC2H", "radio": "23O14A1443",
+            "poliza": "4977017-101", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24064": {
+            "chasis": "3MN2E82W1RD301587", "motor": "0166737A166737", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "72RC2D", "radio": "23O14A1473",
+            "poliza": "4977017-71", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24065": {
+            "chasis": "3MN2E82W5RD301589", "motor": "0166737A086737", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "71RC2D", "radio": "24126A1002",
+            "poliza": "4977017-78", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24066": {
+            "chasis": "3MN2E82W0RD301032", "motor": "0166643A336642", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "15RC2H", "radio": "23O14A1476",
+            "poliza": "4977017-27", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24067": {
+            "chasis": "3MN2E82W8RD301683", "motor": "0166743A016737", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "70RC2D", "radio": "22O25A1343",
+            "poliza": "4977017-96", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24068": {
+            "chasis": "3MN2E82W4RD301759", "motor": "0166760A106756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "69RC2D", "radio": "23O14A1500",
+            "poliza": "4977017-13", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24069": {
+            "chasis": "3MN2E82W6RD301794", "motor": "0166758A636756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "68RC2D", "radio": "24126A0995",
+            "poliza": "4977017-12", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24070": {
+            "chasis": "3MN2E82W3RD301767", "motor": "0166756A246756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "67RC2D", "radio": "23O14A1463",
+            "poliza": "4977017-11", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24071": {
+            "chasis": "3MN2E82W0RD301774", "motor": "0166757A196756", "marca": "Volkswagen",
+            "modelo": "VWBUS 2024", "placas": "63RC2D", "radio": "23O14A1485",
+            "poliza": "4977017-65", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24072": {
+            "chasis": "3MN2E82W8RD301764", "motor": "0166756A286756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "62RC2D", "radio": "23O14A1457",
+            "poliza": "4977017-10", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24073": {
+            "chasis": "3MN2E82W4RD301776", "motor": "0166758A646756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "61RC2D", "radio": "23O14A1416",
+            "poliza": "4977017-26", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24074": {
+            "chasis": "3MN2E82W9RD301756", "motor": "0166760A096756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "60RC2D", "radio": "24126A0992",
+            "poliza": "4977017-9", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24075": {
+            "chasis": "3MN2E82WXRD301765", "motor": "0166756A266756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "59RC2D", "radio": "23O14A1455",
+            "poliza": "4977017-25", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24076": {
+            "chasis": "3MN2E82W1RD301766", "motor": "0166756A226756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "58RC2D", "radio": "23O14A1408",
+            "poliza": "4977017-8", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24077": {
+            "chasis": "3MN2E82W0RD301788", "motor": "0166760A056756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "57RC2D", "radio": "23O14A1454",
+            "poliza": "4977017-7", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24078": {
+            "chasis": "3MN2E82W3RD301784", "motor": "0166760A086756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "56RC2H", "radio": "24126A0998",
+            "poliza": "4977017-6", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24079": {
+            "chasis": "3MN2E82W2RD301758", "motor": "0166760A146756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "55RC2D", "radio": "22O25A1363",
+            "poliza": "4977017-24", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24080": {
+            "chasis": "3MN2E82W5RD301835", "motor": "0166767A046764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "21RC2H", "radio": "23O14A1451",
+            "poliza": "4977017-5", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24081": {
+            "chasis": "3MN2E82W3RD301834", "motor": "0166775A146772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "22RC2H", "radio": "23O14A1445",
+            "poliza": "4977017-4", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24082": {
+            "chasis": "3MN2E82W9RD301773", "motor": "0166758A626756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "54RC2D", "radio": "23O14A1446",
+            "poliza": "4977017-3", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24083": {
+            "chasis": "3MN2E82W8RD301795", "motor": "0166758A656756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "10RC2H", "radio": "23O14A1410",
+            "poliza": "4977017-23", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24084": {
+            "chasis": "3MN2E82W9RD301840", "motor": "0166775A126772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "20RC2H", "radio": "23O14A1401",
+            "poliza": "4977017-85", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24085": {
+            "chasis": "3MN2E82W2RD301842", "motor": "0166775A136772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "53RC2D", "radio": "23O14A1460",
+            "poliza": "4977017-86", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24086": {
+            "chasis": "3MN2E82W1RD301833", "motor": "0166775A116772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "52RC2D", "radio": "23O14A1487",
+            "poliza": "4977017-2", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24087": {
+            "chasis": "3MN2E82W3RD301851", "motor": "0166767A076764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "51RC2D", "radio": "23O14A1406",
+            "poliza": "4977017-28", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24088": {
+            "chasis": "3MN2E82W9RD301837", "motor": "0166763A046756", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "50RC2D", "radio": "24126A0989",
+            "poliza": "4977017-1", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24089": {
+            "chasis": "3MN2E82W7RD301836", "motor": "0166767A056764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "49RC2D", "radio": "23O14A1448",
+            "poliza": "4977017-79", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24090": {
+            "chasis": "3MN2E82W7RD301853", "motor": "0166772A616772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "48RC2D", "radio": "22O25A1365",
+            "poliza": "4977017-106", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24091": {
+            "chasis": "3MN2E82W0RD301855", "motor": "0166772A636772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "47RC2D", "radio": "23O14A1486",
+            "poliza": "4977017-98", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24092": {
+            "chasis": "3MN2E82W0RD301872", "motor": "0166772A606772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "66RC2D", "radio": "22O25A1340",
+            "poliza": "4977017-87", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24093": {
+            "chasis": "3MN2E82W2RD301873", "motor": "0166767A036764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "65RC2D", "radio": "23O14A1438",
+            "poliza": "4977017-88", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24094": {
+            "chasis": "3MN2E82W4RD301874", "motor": "0166767A026764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "64RC2D", "radio": "23O14A1434",
+            "poliza": "4977017-89", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24095": {
+            "chasis": "3MN2E82W2RD301839", "motor": "0166764A196764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "46RC2D", "radio": "23O14A1488",
+            "poliza": "4977017-80", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24096": {
+            "chasis": "3MN2E82W5RD301852", "motor": "0166767A066764", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "45RC2D", "radio": "24126A0991",
+            "poliza": "4977017-90", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24097": {
+            "chasis": "3MN2E82W9RD301854", "motor": "0166772A626772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "44RC2D", "radio": "22O25A1342",
+            "poliza": "4977017-91", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24098": {
+            "chasis": "3MN2E82W7RD301898", "motor": "0166779A186772", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "04RC2H", "radio": "23O14A1458",
+            "poliza": "4977017-70", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+        "24099": {
+            "chasis": "3MN2E82W0RD301905", "motor": "0166782A026780", "marca": "Volkswagen",
+            "modelo": "14.190 OD 2024", "placas": "02RC2H", "radio": "23O14A1498",
+            "poliza": "4977017-69", "vigencia": "2025-01-15 al 2026-01-15"
+        },
+
+    };
+
+    // Se definen los datos de la lista de verificación.
+    const checklistData = {
+        "SEGURIDAD": [
+            "Parabrisas", "Limpiadores", "Faros principales y posteriores", "Llantas", "Ventanillas", "Cristales",
+            "Dirección Hidráulica", "Frenos", "Piso", "Puerta", "Mantenimiento preventivo"
+        ],
+        "OPERACIÓN": [
+            "Luces auxiliares", "Placas", "Luces interiores", "Extintor", "Botiquín", "Equipo de comunicación",
+            "Limpieza", "Marcha", "Suspensión"
+        ],
+        "PRESENTACION": [
+            "Carrocería", "Pintura (en mal estado)", "Defensas", "Faros y calaveras", "Emblemas", "Vestiduras", "Tapetes"
+        ],
+        "COMODIDAD": [
+            "Asientos", "Ventanillas", "Luces interiores"
+        ]
+    };
+    
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    /**
+     * Muestra el modal con un mensaje específico.
+     */
+    const showModal = (message) => {
+        modalContent.textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    };
+
+    /**
+     * Cierra el modal.
+     */
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    };
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const checklistContainer = document.getElementById('checklist-container');
+        const generatePdfBtn = document.getElementById('generate-pdf-btn');
+        const pmpForm = document.getElementById('pmp-form');
+        const folioInput = document.getElementById('folio');
+        const unidadInput = document.getElementById('unidad');
+        const loadDataBtn = document.getElementById('load-data-btn');
+        const dataStatus = document.getElementById('data-status');
+
+        let db, auth;
+        try {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token.length > 0) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+            
+            const folioRef = doc(db, `artifacts/${appId}/public/data/pmp_metadata/folio_number`);
+            
+            await runTransaction(db, async (transaction) => {
+                const folioDoc = await transaction.get(folioRef);
+                let currentFolio = 0;
+                if (folioDoc.exists()) {
+                    currentFolio = folioDoc.data().current;
+                }
+                const newFolio = currentFolio + 1;
+                const formattedFolio = String(newFolio).padStart(4, '0');
+                folioInput.value = formattedFolio;
+                
+                transaction.set(folioRef, { current: newFolio });
+            });
+            
+        } catch (error) {
+            console.error("Error al inicializar Firebase o manejar el folio:", error);
+            showModal("Hubo un error al obtener el folio. Por favor, recarga la página.");
+        }
+
+        /**
+         * Carga los datos del vehículo en los campos del formulario.
+         */
+        const loadVehicleData = () => {
+            const unidadNumber = unidadInput.value.trim();
+            const data = vehicleData[unidadNumber];
+            
+            if (data) {
+                document.getElementById('radio').value = data.radio || '';
+                document.getElementById('chasis').value = data.chasis || '';
+                document.getElementById('motor').value = data.motor || '';
+                document.getElementById('marca').value = data.marca || '';
+                document.getElementById('modelo').value = data.modelo || '';
+                document.getElementById('placas').value = data.placas || '';
+                document.getElementById('poliza').value = data.poliza || '';
+                document.getElementById('vigencia').value = data.vigencia || '';
+                dataStatus.textContent = "Datos cargados exitosamente.";
+                dataStatus.classList.remove('text-red-500');
+                dataStatus.classList.add('text-green-600');
+            } else {
+                dataStatus.textContent = "Unidad no encontrada. Por favor, ingrese los datos manualmente.";
+                dataStatus.classList.remove('text-green-600');
+                dataStatus.classList.add('text-red-500');
+                // Opcional: limpiar campos si no se encuentra la unidad
+                document.getElementById('radio').value = '';
+                document.getElementById('chasis').value = '';
+                document.getElementById('motor').value = '';
+                document.getElementById('marca').value = '';
+                document.getElementById('modelo').value = '';
+                document.getElementById('placas').value = '';
+                document.getElementById('poliza').value = '';
+                document.getElementById('vigencia').value = '';
+            }
+        };
+
+        loadDataBtn.addEventListener('click', loadVehicleData);
+        unidadInput.addEventListener('change', loadVehicleData);
+
+
+        /**
+         * Genera dinámicamente el HTML para el formulario de lista de verificación.
+         * Se ha modificado para usar un diseño de dos columnas en el contenedor del checklist.
+         */
+        const createChecklistForm = () => {
+            for (const section in checklistData) {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'mb-4';
+                sectionDiv.innerHTML = `<h3 class="text-xl font-semibold text-gray-800">${section}</h3>`;
+
+                const columnContainer = document.createElement('div');
+                columnContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+                checklistData[section].forEach(item => {
+                    const itemId = item.replace(/[^\w\s]/g, '').replace(/\s+/g, '-').toLowerCase();
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-200';
+
+                    itemDiv.innerHTML = `
+                        <div class="flex items-center justify-between gap-4">
+                            <span class="font-medium text-gray-800">${item}</span>
+                            <div class="flex items-center gap-4">
+                                <div class="checkbox-container">
+                                    <input type="radio" id="${itemId}-si" name="${itemId}" value="si" class="form-radio text-green-600 focus:ring-green-500" required>
+                                    <label for="${itemId}-si" class="checkbox-label">Sí</label>
+                                </div>
+                                <div class="checkbox-container">
+                                    <input type="radio" id="${itemId}-no" name="${itemId}" value="no" class="form-radio text-red-600 focus:ring-red-500">
+                                    <label for="${itemId}-no" class="checkbox-label">No</label>
+                                </div>
+                                <div class="checkbox-container">
+                                    <input type="radio" id="${itemId}-desviacion" name="${itemId}" value="desviacion" class="form-radio text-yellow-600 focus:ring-yellow-500">
+                                    <label for="${itemId}-desviacion" class="checkbox-label">Desviación</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="${itemId}-compromiso" class="mt-4 hidden space-y-3">
+                            <div>
+                                <label for="${itemId}-acciones" class="block text-sm font-medium text-gray-600 mb-1">Acciones / Compromisos</label>
+                                <textarea id="${itemId}-acciones" name="${itemId}-acciones" rows="2" class="w-full input-field rounded-lg"></textarea>
+                            </div>
+                            <div>
+                                <label for="${itemId}-plazo" class="block text-sm font-medium text-gray-600 mb-1">Plazo / Fecha límite</label>
+                                <input type="date" id="${itemId}-plazo" name="${itemId}-plazo" class="w-full input-field rounded-lg">
+                            </div>
+                            <div>
+                                <label for="${itemId}-observaciones" class="block text-sm font-medium text-gray-600 mb-1">Observaciones</label>
+                                <textarea id="${itemId}-observaciones" name="${itemId}-observaciones" rows="2" class="w-full input-field rounded-lg"></textarea>
+                            </div>
+                        </div>
+                    `;
+                    columnContainer.appendChild(itemDiv);
+
+                    // Agrega un listener para mostrar/ocultar los campos de compromiso
+                    const compromiseFields = itemDiv.querySelector(`#${itemId}-compromiso`);
+                    const radioInputs = itemDiv.querySelectorAll(`input[name="${itemId}"]`);
+                    radioInputs.forEach(radio => {
+                        radio.addEventListener('change', (event) => {
+                            if (event.target.value === 'desviacion') {
+                                if (compromiseFields) {
+                                    compromiseFields.classList.remove('hidden');
+                                    compromiseFields.querySelectorAll('textarea, input').forEach(el => el.required = true);
+                                }
+                            } else {
+                                if (compromiseFields) {
+                                    compromiseFields.classList.add('hidden');
+                                    compromiseFields.querySelectorAll('textarea, input').forEach(el => {
+                                        el.required = false;
+                                        el.value = '';
+                                    });
+                                }
+                            }
+                        });
+                    });
+                });
+                checklistContainer.appendChild(sectionDiv);
+                checklistContainer.appendChild(columnContainer);
+            }
+        };
+
+        createChecklistForm();
+
+        // Manejador para el botón de Generar PDF
+        generatePdfBtn.addEventListener('click', () => {
+            if (!pmpForm.reportValidity()) {
+                showModal('Por favor, completa todos los campos obligatorios.');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            let y = 15;
+            const margin = 15;
+            const sectionMargin = 10;
+            const lineHeight = 5;
+
+            const addPageIfNeeded = (height) => {
+                if (y + height > pageHeight - margin) {
+                    doc.addPage();
+                    y = margin;
+                }
+            };
+            
+            const addSectionTitle = (title) => {
+                addPageIfNeeded(10);
+                y += sectionMargin;
+                doc.setFontSize(16);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor('#1f2937');
+                doc.text(title, margin, y);
+                y += 2;
+                doc.setDrawColor('#2563eb');
+                doc.line(margin, y, pageWidth - margin, y);
+                y += 5;
+            };
+
+            // 1. Título y logo
+            const img = new Image();
+            img.src = 'https://cdn.uc.assets.prezly.com/c9740d32-e1cb-4e26-8130-ffa52b5cbbcd/-/format/auto/-/stretch/off/-/progressive/yes/-/resize/256x/-/quality/smart/Captura%20de%20pantalla%202023-08-07%20a%20la(s)%2014.03.05.png';
+            doc.addImage(img, 'PNG', pageWidth / 2 - 20, y, 40, 40);
+            y += 45;
+            doc.setFontSize(22);
+            doc.setFont('helvetica', 'bold');
+            doc.text('VOLKSWAGEN DE MEXICO', pageWidth / 2, y, { align: 'center' });
+            y += 8;
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'normal');
+            doc.text('Plan de Monitoreo de Proyecto (PMP)', pageWidth / 2, y, { align: 'center' });
+            y += 20;
+
+            // 2. Datos Generales
+            addSectionTitle('Datos Generales');
+            const generalData = {
+                'Fecha de Revisión': document.getElementById('fecha-revision').value,
+                'Número de Folio': document.getElementById('folio').value,
+                'Periodo': document.getElementById('periodo').value,
+            };
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            Object.keys(generalData).forEach((key, index) => {
+                doc.text(`${key}: ${generalData[key]}`, margin + (index * ((pageWidth - margin * 2) / 3)), y);
+            });
+            y += 15;
+            
+            // 3. Datos del Autobús
+            addSectionTitle('Datos del Autobús');
+            const busData = {
+                'No. de Unidad': document.getElementById('unidad').value,
+                'No. de Radio': document.getElementById('radio').value,
+                'No. de Chasis': document.getElementById('chasis').value,
+                'No. de Motor': document.getElementById('motor').value,
+                'Aseguradora': document.getElementById('aseguradora').value,
+                'No. de Póliza': document.getElementById('poliza').value,
+                'Vigencia': document.getElementById('vigencia').value,
+                'Marca': document.getElementById('marca').value,
+                'Modelo': document.getElementById('modelo').value,
+                'No. de Placas': document.getElementById('placas').value,
+                'Tarjeta de Circulación': document.getElementById('tarjeta-circulacion').value,
+            };
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            const busDataKeys = Object.keys(busData);
+            busDataKeys.forEach((key, index) => {
+                const xPos = margin + ((index % 3) * (pageWidth / 3 - 5));
+                const yPos = y + (Math.floor(index / 3) * lineHeight * 2);
+                doc.text(`${key}: ${busData[key]}`, xPos, yPos);
+            });
+            y += Math.ceil(busDataKeys.length / 3) * lineHeight * 2 + sectionMargin;
+
+            // 4. Datos del Operador
+            addSectionTitle('Datos del Operador');
+            const operatorData = {
+                'Nombre': document.getElementById('nombre-operador').value,
+                'Licencia Estatal': document.getElementById('licencia-estatal').value,
+                'Licencia Federal': document.getElementById('licencia-federal').value,
+                'Uniforme': document.getElementById('uniforme').value,
+            };
+            const operatorDataKeys = Object.keys(operatorData);
+            operatorDataKeys.forEach((key, index) => {
+                const xPos = margin + ((index % 2) * (pageWidth / 2 - 5));
+                const yPos = y + (Math.floor(index / 2) * lineHeight * 2);
+                doc.text(`${key}: ${operatorData[key]}`, xPos, yPos);
+            });
+            y += Math.ceil(operatorDataKeys.length / 2) * lineHeight * 2 + sectionMargin;
+
+            // 5. Listado de Verificación - Con jspdf-autotable
+            addSectionTitle('Listado de Verificación');
+            const tableData = [];
+            let tableHeaders = [['Concepto', 'Descripción', 'Respuesta', 'Acciones', 'Plazo', 'Observaciones']];
+            
+            for (const section in checklistData) {
+                checklistData[section].forEach(item => {
+                    const itemId = item.replace(/[^\w\s]/g, '').replace(/\s+/g, '-').toLowerCase();
+                    const status = document.querySelector(`input[name="${itemId}"]:checked`)?.value || 'N/A';
+                    let statusText = 'N/A';
+                    let actions = '';
+                    let plazo = '';
+                    let observaciones = '';
+                    
+                    switch (status) {
+                        case 'si': statusText = 'Sí'; break;
+                        case 'no': statusText = 'No'; break;
+                        case 'desviacion': 
+                            statusText = 'Desviación'; 
+                            actions = document.getElementById(`${itemId}-acciones`).value;
+                            plazo = document.getElementById(`${itemId}-plazo`).value;
+                            observaciones = document.getElementById(`${itemId}-observaciones`).value;
+                            break;
+                    }
+
+                    tableData.push([
+                        section, 
+                        item, 
+                        statusText, 
+                        actions, 
+                        plazo, 
+                        observaciones
+                    ]);
+                });
+            }
+
+            doc.autoTable({
+                head: tableHeaders,
+                body: tableData,
+                startY: y,
+                theme: 'striped',
+                headStyles: { fillColor: [37, 99, 235], textColor: 255 },
+                columnStyles: {
+                    0: { cellWidth: 25 },
+                    1: { cellWidth: 'auto' },
+                    2: { cellWidth: 15 },
+                    3: { cellWidth: 'auto' },
+                    4: { cellWidth: 20 },
+                    5: { cellWidth: 'auto' },
+                },
+                didDrawPage: (data) => {
+                    y = data.cursor.y;
+                }
+            });
+
+            y += sectionMargin;
+
+            // 6. Observaciones Generales
+            addSectionTitle('Observaciones');
+            const observacionesGenerales = document.getElementById('observaciones-generales').value;
+            addPageIfNeeded(10);
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            const splitText = doc.splitTextToSize(observacionesGenerales, pageWidth - margin * 2);
+            doc.text(splitText, margin, y);
+            y += splitText.length * 5 + sectionMargin;
+
+            // 7. Firmas
+            addSectionTitle('Firmas');
+            addPageIfNeeded(20);
+            const responsable = document.getElementById('responsable-revision').value;
+            const quienEntrega = document.getElementById('quien-entrega').value;
+
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            doc.text('__________________________________', margin, y);
+            doc.text(responsable, margin, y + 5);
+            doc.text('Responsable de la Revisión', margin, y + 10);
+
+            doc.text('__________________________________', pageWidth - margin - 60, y);
+            doc.text(quienEntrega, pageWidth - margin - 60, y + 5);
+            doc.text('Quien Entrega la Información', pageWidth - margin - 60, y + 10);
+
+            const unidad = document.getElementById('unidad').value || 'sin-unidad';
+            const filename = `PMP_${unidad}_${document.getElementById('fecha-revision').value}.pdf`;
+
+            doc.save(filename);
+            showModal(`El PDF "${filename}" ha sido generado exitosamente.`);
+        });
+    });
+</script>
+
+</body>
+</html>
